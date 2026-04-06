@@ -8,7 +8,7 @@ function App() {
   const bottomRef = useRef();
 
   const fetchMessages = async () => {
-    const res = await axios.get("http://localhost:5000/messages");
+    const res = await axios.get("https://chat-app-ddfw.onrender.com");
     setMessages(res.data);
   };
 
@@ -22,13 +22,13 @@ function App() {
 
   const sendMessage = async () => {
     if (!text.trim()) return;
-    await axios.post("http://localhost:5000/messages", { content: text });
+    await axios.post("https://chat-app-ddfw.onrender.com/messages", { content: text });
     setText("");
     fetchMessages();
   };
 
   const deleteForEveryone = async (id) => {
-    await axios.put(`http://localhost:5000/messages/delete-everyone/${id}`);
+    await axios.put(`https://chat-app-ddfw.onrender.com/messages/delete-everyone/${id}`);
     fetchMessages();
   };
 
@@ -37,7 +37,7 @@ function App() {
   };
 
   const pinMessage = async (id) => {
-    await axios.put(`http://localhost:5000/messages/pin/${id}`);
+    await axios.put(`https://chat-app-ddfw.onrender.com/messages/pin/${id}`);
     fetchMessages();
   };
 
